@@ -1,0 +1,52 @@
+print("                                             = = Welcome to our bank = =")
+balance=0
+chances=3
+with open("Transection history.txt","a") as file:
+  file.write('')
+with open("Balance.txt","a") as f:
+    f.write('')
+while chances>0:
+    chances-=1
+    pin=int(input("Enter your 5 digit pin to enter to the bank portal:"))
+    if pin!=12345:
+        print("Wrong pin, Try again",chances,"attempt/attempts are left!")
+    else:
+        break
+else:
+    print("All attempts are completed! please try again later!")
+while True:
+    print("""Click 1 to check balance!\nClick 2 to deposit money!\nClick 3 to Withdraw money!\nClick 4 to see transection history!(Last five transections!)
+Click 5 to exit!""")
+    choice=int(input("Enter your choice:"))
+    if choice==1:
+        with open("Balance.txt","r") as f:
+            print("Your bank balance is:",f.read(),end='')
+    elif choice==2:
+        deposit_amount=int(input("Enter how much money you want to deposit:"))
+        balance+=deposit_amount
+        with open("Balance.txt","w") as f:
+            f.write(str(balance)+'\n')
+        with open("Transection history.txt","r") as file:
+            old_data=file.read()
+        with open("Transection history.txt","w") as file:
+            file.write(str({'Credited':deposit_amount})+'\n'+old_data)
+    elif choice==3:
+        withdraw_money=int(input("Enter how much money you want to withdraw:"))
+        if balance<withdraw_money:
+            print("Not sufficient balance!")
+        else:
+            balance-=withdraw_money
+            with open("Balance.txt","w") as f:
+                f.write(str(balance)+'\n')
+            with open("Transection history.txt","r") as file:
+                old_data=file.read()
+            with open("Transection history.txt","w") as file:
+                file.write(str({'Debited':withdraw_money})+'\n'+old_data)
+    elif choice==4:
+        with open("Transection history.txt","r") as file:
+            for i in range(5):
+                line=file.readline()
+                print(line,end='')
+    else:
+        break
+
